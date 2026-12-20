@@ -1,4 +1,4 @@
-name: demo-calculator
+name: demo-projects
 
 on:
   workflow_dispatch:
@@ -9,6 +9,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [calculator, prime]
     steps:
       - uses: actions/checkout@v4
 
@@ -18,7 +22,7 @@ jobs:
           java-version: 17
 
       - name: Unit tests
-        working-directory: demo/calculator
+        working-directory: demo/${{ matrix.project }}
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon test assembleDebug 2>&1 | tail -40
@@ -36,13 +40,13 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          working-directory: demo/calculator
+          working-directory: demo/${{ matrix.project }}
           script: ./gradlew --no-daemon connectedDebugAndroidTest
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: calculator-demo
+          name: demo-${{ matrix.project }}
           path: |
-            demo/calculator/app/build/outputs/apk/debug/*.apk
-            demo/calculator/app/build/reports/**
+            demo/${{ matrix.project }}/app/build/outputs/apk/debug/*.apk
+            demo/${{ matrix.project }}/app/build/reports/**

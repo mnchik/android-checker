@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Простое число</string>
+    <string name="title">Проверка на простоту</string>
+    <string name="hint_number">Целое число</string>
+    <string name="check">Проверить</string>
+    <string name="prime">prime</string>
+    <string name="not_prime">not prime</string>
+    <string name="error_input">error</string>
+</resources>
