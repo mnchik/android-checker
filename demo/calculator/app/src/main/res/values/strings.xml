@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Калькулятор</string>
+    <string name="title">Целочисленный калькулятор</string>
+    <string name="hint_first">Первое число</string>
+    <string name="hint_second">Второе число</string>
+    <string name="op_add">+</string>
+    <string name="op_subtract">−</string>
+    <string name="op_multiply">×</string>
+    <string name="op_divide">÷</string>
+    <string name="expression">%1$s %2$s %3$s =</string>
+    <string name="error_input">Input Error</string>
+    <string name="error_zero">Div by zero</string>
+</resources>
